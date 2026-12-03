@@ -141,6 +141,28 @@
   <ItemGroup>
     <ClCompile Include="Proyecto01ED.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Logic\ArrayList.h" />
+    <ClInclude Include="src\Logic\AVLDictionary.h" />
+    <ClInclude Include="src\Logic\AVLTree.h" />
+    <ClInclude Include="src\Logic\BSTNode.h" />
+    <ClInclude Include="src\Logic\BSTree.h" />
+    <ClInclude Include="src\Logic\BSTreeDictionary.h" />
+    <ClInclude Include="src\Logic\Dictionary.h" />
+    <ClInclude Include="src\Logic\DLinkedList.h" />
+    <ClInclude Include="src\Logic\DNode.h" />
+    <ClInclude Include="src\Logic\List.h" />
+    <ClInclude Include="src\Logic\MaxHeap.h" />
+    <ClInclude Include="src\Logic\Pair.h" />
+    <ClInclude Include="src\Logic\SpanishText.h" />
+    <ClInclude Include="src\Logic\TextIndexer.h" />
+    <ClInclude Include="src\Logic\Trie.h" />
+    <ClInclude Include="src\Logic\TrieNode.h" />
+    <ClInclude Include="src\Logic\Util.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ignorar.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
