@@ -16,6 +16,18 @@ private:
 	int max;
 	int size;
 	int pos;
+
+	void resize() {
+		max *= 2;
+		E* newElements = new E[max];
+
+		for (int i = 0; i < size; i++)
+			newElements[i] = elements[i];
+
+		delete[] elements;
+		elements = newElements;
+	}
+
 public:
 	ArrayList(int max = DEFAULT_MAX) {
 		if (max < 1) {
@@ -29,9 +41,9 @@ public:
 		delete[] elements;
 	}
 	void insert(E element) {
-		if (size == max) {
-			throw runtime_error("List is full");
-		}
+		if (size == max) 
+			resize();
+
 		for (int i = size - 1; i >= pos; i--) {
 			elements[i + 1] = elements[i];
 		}
@@ -39,9 +51,8 @@ public:
 		size++;
 	}
 	void append(E element) {
-		if (size == max) {
-			throw runtime_error("List is full");
-		}
+		if (size == max)
+			resize();
 		elements[size] = element;
 		size++;
 	}
