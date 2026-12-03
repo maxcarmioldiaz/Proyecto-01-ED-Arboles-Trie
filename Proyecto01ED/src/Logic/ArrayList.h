@@ -16,19 +16,6 @@ private:
 	int max;
 	int size;
 	int pos;
-
-	// NUEVO: duplica la capacidad cuando el arreglo se llena.
-	// Duplicar (y no sumar de a uno) mantiene append en O(1) amortizado.
-	void expand() {
-		int newMax = max * 2;
-		E* newElements = new E[newMax];
-		for (int i = 0; i < size; i++) {
-			newElements[i] = elements[i];
-		}
-		delete[] elements;
-		elements = newElements;
-		max = newMax;
-	}
 public:
 	ArrayList(int max = DEFAULT_MAX) {
 		if (max < 1) {
@@ -43,7 +30,7 @@ public:
 	}
 	void insert(E element) {
 		if (size == max) {
-			expand();   // MODIFICADO
+			throw runtime_error("List is full");
 		}
 		for (int i = size - 1; i >= pos; i--) {
 			elements[i + 1] = elements[i];
@@ -53,7 +40,7 @@ public:
 	}
 	void append(E element) {
 		if (size == max) {
-			expand();   // MODIFICADO
+			throw runtime_error("List is full");
 		}
 		elements[size] = element;
 		size++;

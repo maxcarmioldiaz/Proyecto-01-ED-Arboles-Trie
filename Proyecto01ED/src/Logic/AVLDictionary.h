@@ -7,7 +7,6 @@
 
 using std::runtime_error;
 
-
 template <typename K, typename V>
 class AVLDictionary : public Dictionary<K, V> {
 private:
@@ -22,16 +21,16 @@ public:
 	}
 	void insert(K key, V value) {
 		Pair<K, V> p(key, value);
-		pairs->insert(p);           // lanza excepcion si la llave ya existe
+		pairs->insert(p);
 	}
 	V remove(K key) {
-		Pair<K, V> p(key, V());   // V() evita copiar un valor sin inicializar
-		p = pairs->remove(p);       // lanza excepcion si la llave no existe
+		Pair<K, V> p(key);
+		p = pairs->remove(p);
 		return p.value;
 	}
 	V getValue(K key) {
-		Pair<K, V> p(key, V());   // V() evita copiar un valor sin inicializar
-		p = pairs->find(p);         // find devuelve el par guardado, con su valor
+		Pair<K, V> p(key);
+		p = pairs->find(p);
 		return p.value;
 	}
 	void setValue(K key, V value) {
@@ -39,7 +38,7 @@ public:
 		insert(key, value);
 	}
 	bool contains(K key) {
-		Pair<K, V> p(key, V());   // V() evita copiar un valor sin inicializar
+		Pair<K, V> p(key);
 		return pairs->contains(p);
 	}
 	void clear() {
@@ -48,12 +47,14 @@ public:
 	bool isEmpty() {
 		return pairs->isEmpty();
 	}
-	// Las llaves salen ordenadas porque getElements recorre el AVL en orden
 	List<K>* getKeys() {
 		List<Pair<K, V>>* elements = pairs->getElements();
 		List<K>* keys = new DLinkedList<K>();
-		for (elements->goToStart(); !elements->atEnd(); elements->next()) {
-			keys->append(elements->getElement().key);
+		elements->goToStart();
+		while (!elements->atEnd()) {
+			Pair<K, V> p = elements->getElement();
+			keys->append(p.key);
+			elements->next();
 		}
 		delete elements;
 		return keys;
@@ -61,8 +62,11 @@ public:
 	List<V>* getValues() {
 		List<Pair<K, V>>* elements = pairs->getElements();
 		List<V>* values = new DLinkedList<V>();
-		for (elements->goToStart(); !elements->atEnd(); elements->next()) {
-			values->append(elements->getElement().value);
+		elements->goToStart();
+		while (!elements->atEnd()) {
+			Pair<K, V> p = elements->getElement();
+			values->append(p.value);
+			elements->next();
 		}
 		delete elements;
 		return values;
@@ -74,3 +78,5 @@ public:
 		pairs->print();
 	}
 };
+
+
