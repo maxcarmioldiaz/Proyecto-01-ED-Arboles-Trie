@@ -38,5 +38,17 @@ public:
 		List<char>* result = children->getKeys();
 		return result;
 	}
+	void addOcurrence(int numeroLinea) {
+		if (apariciones->getSize() == 0)
+			apariciones->append(numeroLinea);
+		else {
+			apariciones->goToEnd();
+
+			if (apariciones->getElement() != numeroLinea)
+				apariciones->append(numeroLinea);
+		}
+
+		frequency++;
+	}
 };
 
