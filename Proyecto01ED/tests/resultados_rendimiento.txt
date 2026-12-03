@@ -1,0 +1,7 @@
+﻿- Pruebas de rendimiento -
+
+100 lineas: 0.67 ms
+1100 lineas: 4.82 ms
+5000 lineas: 22.50 ms
+10000 lineas: 39.76 ms
+

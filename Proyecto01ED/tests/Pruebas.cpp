@@ -259,15 +259,12 @@ void probarListas() {
     lista.goToPos(1);
     comprobar("ArrayList mantiene ultimo dato", lista.getElement() == 30);
 
-    bool llena = false;
     lista.append(40);
-    try {
-        lista.append(50);
-    }
-    catch (runtime_error&) {
-        llena = true;
-    }
-    comprobar("ArrayList avisa si esta llena", llena);
+    lista.append(50);
+    lista.goToPos(3);
+
+    comprobar("ArrayList aumenta su capacidad",
+        lista.getSize() == 4 && lista.getElement() == 50);
 
     DLinkedList<int> doble;
     doble.append(3);
