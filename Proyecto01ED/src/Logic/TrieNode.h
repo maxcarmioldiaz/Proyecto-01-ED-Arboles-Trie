@@ -1,8 +1,8 @@
 #pragma once
 
-#include "BSTreeDictionary.h"
-#include "List.h";
-#include "DLinkedList.h";
+#include "AVLDictionary.h"
+#include "List.h"
+#include "DLinkedList.h"
 
 class TrieNode{
 public:
@@ -15,8 +15,9 @@ public:
 	TrieNode() {
 		prefixCount = 0;
 		isFinal = false;
-		children = new BSTreeDictionary<char, TrieNode*>();
+		children = new AVLDictionary<char, TrieNode*>();
 		apariciones = new DLinkedList<int>();
+		frequency = 0;
 	}
 	~TrieNode() {
 		delete children;
@@ -38,11 +39,12 @@ public:
 		List<char>* result = children->getKeys();
 		return result;
 	}
-	void addOcurrence(int numeroLinea) {
+	void addOccurrence(int numeroLinea) {
 		if (apariciones->getSize() == 0)
 			apariciones->append(numeroLinea);
 		else {
 			apariciones->goToEnd();
+			apariciones->previous();
 
 			if (apariciones->getElement() != numeroLinea)
 				apariciones->append(numeroLinea);
