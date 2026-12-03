@@ -1,20 +1,26 @@
 #pragma once
 
 #include "BSTreeDictionary.h"
+#include "List.h";
+#include "DLinkedList.h";
 
 class TrieNode{
 public:
 	int prefixCount;
 	bool isFinal;
 	Dictionary<char, TrieNode*>* children;
+	List<int>* apariciones;
+	int frequency;
 
 	TrieNode() {
 		prefixCount = 0;
 		isFinal = false;
 		children = new BSTreeDictionary<char, TrieNode*>();
+		apariciones = new DLinkedList<int>();
 	}
 	~TrieNode() {
 		delete children;
+		delete apariciones;
 	}
 	bool contains(char child) {
 		return children->contains(child);
