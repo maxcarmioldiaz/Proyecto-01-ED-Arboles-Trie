@@ -147,7 +147,10 @@ public:
 	// La lista de ignorar.txt no se borra porque no depende del archivo.
 	void clear() {
 		trie->clear();
-		lines->clear();
+
+		//Libera la memoria utilizada por el ArrayList
+		delete lines;
+		lines = new ArrayList<string>();
 	}
 
 	// Cantidad de lineas del archivo
